@@ -175,6 +175,12 @@ footer{text-align:center;margin-top:16px;font-size:13px}
 .guestbook-comment-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
 .guestbook-comment-meta time{flex:none;font-size:11px}
 .guestbook-comments p{margin:2px 0 0;white-space:pre-wrap;font-size:14px}
+.guestbook-comments .guestbook-delete{display:block;margin:5px 0 0 auto}
+.guestbook-comments .guestbook-delete[hidden]{display:none}
+.guestbook-owner{margin-top:12px;font-size:12px}
+.guestbook-owner summary{width:fit-content;cursor:pointer}
+.guestbook-owner form{margin-top:7px}
+.guestbook-owner form[hidden]{display:none}
 
 /* ---- music player ---- */
 .player{position:relative;display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px 14px 10px 10px;background:#fff;border:1.5px solid var(--blush);border-radius:16px;box-shadow:0 8px 18px -14px rgba(139,100,85,.45)}

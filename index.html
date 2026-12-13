@@ -107,6 +107,18 @@
       <p class="guestbook-status" id="comment-status" role="status">Comments aren’t open yet.</p>
       <ul class="guestbook-comments" id="comments" aria-label="Visitor comments"></ul>
       <button type="button" id="comments-more" hidden>load more comments</button>
+      <details class="guestbook-owner" id="guestbook-owner" hidden>
+        <summary id="guestbook-owner-label">owner sign in</summary>
+        <form class="guestbook-form" id="guestbook-owner-form" method="post">
+          <label for="guestbook-owner-email">email</label>
+          <input id="guestbook-owner-email" name="email" type="email" autocomplete="username" required>
+          <label for="guestbook-owner-password">password</label>
+          <input id="guestbook-owner-password" name="password" type="password" autocomplete="current-password" required>
+          <button type="submit">sign in</button>
+        </form>
+        <button type="button" id="guestbook-owner-signout" hidden>sign out</button>
+        <p class="guestbook-status" id="guestbook-owner-status" role="status"></p>
+      </details>
     </div>
   </section>
 
@@ -115,6 +127,6 @@
 </main>
 
 <script src="script.js"></script>
-<script src="guestbook.js" defer></script>
+<script src="guestbook.js?v=2" defer></script>
 </body>
 </html>
