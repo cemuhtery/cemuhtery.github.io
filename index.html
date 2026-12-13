@@ -1,10 +1,120 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Website</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kit's site</title>
+<meta name="description" content="kit's links, about me and details.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Welcome to my website!</h1>
-    <p>Something beautiful is coming soon.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wing" viewBox="0 0 24 20">
+    <path d="M22 11C21 4 12 1 2 4c3 1 4 3 3 4 3 0 4 2 3 3 3 0 4 2 3 3 5 1 10 0 11-3z" fill="#fff" stroke="#a58f93" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M17.5 13l-3-2.7a1.7 1.7 0 0 1 3-1.7 1.7 1.7 0 0 1 3 1.7z" fill="#f9c9dc" stroke="#a58f93" stroke-width="1"/>
+  </symbol>
+  <symbol id="bowsym" viewBox="0 0 44 44">
+    <path d="M22 22 L6 10 Q2 22 6 34 Z" fill="#f9c9dc" stroke="#8b6455" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M22 22 L38 10 Q42 22 38 34 Z" fill="#f9c9dc" stroke="#8b6455" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="22" cy="22" r="5" fill="#ef88aa" stroke="#8b6455" stroke-width="2"/>
+  </symbol>
+</svg>
+
+<main class="site">
+  <div class="scallop" aria-hidden="true"></div>
+
+  <div class="welcome"><small>welcome to</small><h1 id="title"></h1></div>
+
+  <header class="head">
+    <div class="photos" id="photos" aria-label="photos"></div>
+    <div class="header-art" aria-hidden="true"><img src="https://twitch-discord-bot-production-1f0753b1.up.railway.app/art/banner-hai.gif" alt="" decoding="async"></div>
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="banner" aria-hidden="true"></div>
+    <div class="who">
+      <div class="avframe"><img src="photos/pfp.jpg" alt="profile picture"></div>
+      <div class="status"><span class="sdot" aria-hidden="true"></span><span id="statustxt"></span></div>
+    </div>
+    <div class="name" id="name"></div>
+    <p class="handle" id="handle"></p>
+    <div class="hr" aria-hidden="true"><span>♥</span><i></i><span>♥</span></div>
+  </header>
+
+  <section class="player" id="player" aria-label="music player" hidden>
+    <img class="pl-cover" src="photos/2.gif" alt="">
+    <div class="pl-mid">
+      <div class="pl-title" id="pltitle">loading songs…</div>
+      <div class="pl-sub" id="plstatus" role="status">press play to listen ♡</div>
+      <div class="pl-bar" aria-hidden="true"><i id="plprog"></i></div>
+    </div>
+    <div class="pl-ctrls">
+      <label class="pl-volume" title="Music volume">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zm12-1.5a6 6 0 0 1 0 9l-1.2-1.4a4.2 4.2 0 0 0 0-6.2z"/></svg>
+        <input id="plvolume" type="range" min="0" max="100" value="25" aria-label="Music volume">
+      </label>
+      <button type="button" class="pl-btn" id="plprev" aria-label="previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 6v12L3 12zM21 6v12l-8.5-6z"/></svg></button>
+      <button type="button" class="pl-btn pl-play" id="plplay" aria-label="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="plicon" d="M7 4.5v15L19.5 12z"/></svg></button>
+      <button type="button" class="pl-btn" id="plnext" aria-label="next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 6v12L21 12zM3 6v12l8.5-6z"/></svg></button>
+    </div>
+    <audio id="plaudio" preload="none"></audio>
+  </section>
+
+  <div class="grid">
+    <section class="box span">
+      <h2>links</h2>
+      <div class="pills" id="links"></div>
+    </section>
+
+    <section class="box about">
+      <h2>about me</h2>
+      <p id="bio"></p>
+    </section>
+
+    <section class="box">
+      <h2>details</h2>
+      <ul class="facts" id="facts"></ul>
+    </section>
+
+    <section class="win span" aria-label="videos">
+      <div class="win-bar">
+        <span class="win-title"><svg class="pxheart" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h3v1H1zM5 0h3v1H5zM0 1h9v3H0zM1 4h7v1H1zM2 5h5v1H2zM3 6h3v1H3zM4 7h1v1H4z" fill="#ee6f95"/><path d="M1 1h1v1H1z" fill="#ffb3c8"/></svg>videos</span>
+        <div class="win-controls" id="vidcontrols" hidden>
+          <button type="button" id="vidprev" aria-label="Previous video">‹</button>
+          <button type="button" id="vidnext" aria-label="Next video">›</button>
+        </div>
+        <a class="win-link" id="vidlink" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube" hidden>YouTube ↗</a>
+      </div>
+      <div class="win-body" id="vidbody"></div>
+    </section>
+  </div>
+
+  <section class="guestbook" aria-labelledby="guestbook-title">
+    <div class="guestbook-decoration" aria-hidden="true">
+      <span class="guestbook-ear left"></span><span class="guestbook-ear right"></span>
+    </div>
+    <div class="guestbook-inner">
+      <h2 id="guestbook-title">♡ guestbook ♡</h2>
+      <form class="guestbook-form" id="comment-form">
+        <label for="comment-name">name <small>(optional)</small></label>
+        <input id="comment-name" name="name" autocomplete="nickname" maxlength="40" placeholder="anonymous">
+        <label for="comment-body">comment</label>
+        <textarea id="comment-body" name="body" rows="3" maxlength="500" required placeholder="leave a little note…"></textarea>
+        <button type="submit" disabled>post comment</button>
+      </form>
+      <p class="guestbook-status" id="comment-status" role="status">Comments aren’t open yet.</p>
+      <ul class="guestbook-comments" id="comments" aria-label="Visitor comments"></ul>
+      <button type="button" id="comments-more" hidden>load more comments</button>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+  <div class="scallop bottom" aria-hidden="true"></div>
+</main>
+
+<script src="script.js"></script>
+<script src="guestbook.js" defer></script>
 </body>
 </html>
